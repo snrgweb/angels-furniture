@@ -12330,5 +12330,100 @@ html body .af-pCard .af-mini span{
 }
 </style>
 
+
+
+<style id="snrg-mobile-only-header-product-final-v1">
+/* SNRG MOBILE-ONLY FINAL: header declutter + equal CTAs + product image/font fit. Desktop/laptop untouched. */
+@media (max-width:640px){
+  html body header{background:rgba(246,243,238,.985)!important;border-bottom:1px solid rgba(26,26,26,.08)!important;box-shadow:0 3px 16px rgba(0,0,0,.055)!important;}
+
+  /* Remove address + phone from mobile top header only */
+  html body header .utility-left,
+  html body header .utility-address,
+  html body header .utility-phone,
+  html body header a.utility-phone,
+  html body header .mobile-contact-bar{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;overflow:hidden!important;pointer-events:none!important;}
+
+  /* Clean mobile utility bar: two equal buttons, left-to-right */
+  html body header .header-utility{display:block!important;background:#F6F3EE!important;border-bottom:1px solid rgba(26,26,26,.07)!important;}
+  html body header .header-utility-inner{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:8px 12px!important;box-sizing:border-box!important;}
+  html body header .utility-right{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-width:0!important;}
+  html body header .utility-showroom-link,
+  html body header #openFinance.utility-finance-btn,
+  html body header button#openFinance{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:100%!important;min-width:0!important;height:40px!important;min-height:40px!important;max-height:40px!important;padding:0 8px!important;border-radius:999px!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:11.25px!important;line-height:1!important;font-weight:900!important;letter-spacing:-.02em!important;text-align:center!important;}
+  html body header .utility-showroom-link{background:linear-gradient(180deg,#fff,#fbf7ef)!important;color:#151515!important;border:1px solid rgba(201,168,106,.60)!important;box-shadow:0 7px 18px rgba(0,0,0,.065)!important;gap:5px!important;}
+  html body header .utility-showroom-link span{font-size:13px!important;line-height:1!important;color:#B8922E!important;flex:0 0 auto!important;}
+  html body header #openFinance.utility-finance-btn,
+  html body header button#openFinance{background:#1A1A1A!important;color:#fff!important;border:1px solid #1A1A1A!important;box-shadow:0 7px 18px rgba(0,0,0,.13)!important;}
+
+  /* Main mobile nav row: compact, symmetric, no clutter */
+  html body header .header-container{padding:0!important;max-width:none!important;width:100%!important;}
+  html body header .header-row{display:grid!important;grid-template-columns:82px minmax(0,1fr) 82px!important;align-items:center!important;gap:6px!important;padding:8px 10px!important;width:100%!important;min-height:58px!important;box-sizing:border-box!important;}
+  html body header .mobile-left-actions,
+  html body header .mobile-right-actions{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;}
+  html body header .mobile-left-actions{justify-content:flex-start!important;}
+  html body header .mobile-right-actions{justify-content:flex-end!important;}
+  html body header .brand{display:flex!important;justify-content:center!important;align-items:center!important;min-width:0!important;}
+  html body header .logo-wrap{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important;}
+  html body header .header-logo-img{height:46px!important;max-width:min(150px,42vw)!important;width:auto!important;object-fit:contain!important;}
+  html body header .icon-btn{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;border-radius:12px!important;}
+  html body header .lang-toggle-mini{height:38px!important;border-radius:12px!important;padding:2px!important;}
+  html body header .lang-toggle-mini button{height:32px!important;min-width:28px!important;padding:0 6px!important;font-size:10px!important;font-weight:900!important;line-height:1!important;}
+
+  /* Mobile typography tune-up throughout page */
+  html body .hero{padding-top:18px!important;}
+  html body .hero h1{font-size:clamp(26px,8vw,34px)!important;line-height:1.03!important;letter-spacing:-.045em!important;}
+  html body .hero p,
+  html body .section p.lede{font-size:14px!important;line-height:1.42!important;}
+  html body .section h2{font-size:clamp(24px,7vw,30px)!important;line-height:1.05!important;letter-spacing:-.04em!important;}
+  html body .chip{font-size:12px!important;min-height:38px!important;padding:0 12px!important;}
+  html body .pill{font-size:11px!important;min-height:32px!important;padding:0 9px!important;}
+
+  /* Mobile product cards: image fit/size, clean readable text, aligned actions */
+  html body .products:has(.af-pCard),
+  html body #collectionGrid,
+  html body #readyToday,
+  html body .collection-grid,
+  html body .product-grid{grid-template-columns:1fr!important;gap:14px!important;}
+  html body .af-pCard{border-radius:18px!important;box-shadow:0 10px 26px rgba(26,26,26,.075)!important;}
+  html body .af-pCard .af-pImg,
+  html body .af-pCard .p-media{aspect-ratio:16/10!important;max-height:238px!important;background:#F1EEE8!important;}
+  html body .af-pCard .af-pImg img,
+  html body .af-pCard .p-media img{object-fit:contain!important;object-position:center!important;transform:none!important;padding:8px!important;background:#F1EEE8!important;}
+  html body .af-cart-plus{width:38px!important;height:38px!important;top:10px!important;right:10px!important;border-radius:13px!important;}
+  html body .af-pCard .af-pBody{padding:13px 14px 15px!important;display:grid!important;grid-template-rows:auto auto auto!important;gap:0!important;}
+  html body .af-pCard .af-pTitle{font-size:15.75px!important;line-height:1.18!important;min-height:auto!important;max-height:none!important;-webkit-line-clamp:2!important;margin:0 0 8px!important;padding:0 0 9px!important;letter-spacing:-.025em!important;}
+  html body .af-pCard .af-pHint{font-size:12.75px!important;line-height:1.32!important;min-height:auto!important;max-height:none!important;-webkit-line-clamp:2!important;margin:0!important;color:rgba(26,26,26,.66)!important;}
+  html body .af-pCard .af-pActions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:12px!important;width:100%!important;}
+  html body .af-pCard .af-pActions .af-mini,
+  html body .af-pCard .af-mini.af-phone-btn,
+  html body .af-pCard .af-mini.af-message-btn{height:44px!important;min-height:44px!important;max-height:44px!important;border-radius:13px!important;padding:0 8px!important;font-size:11.75px!important;font-weight:900!important;letter-spacing:-.015em!important;gap:6px!important;white-space:nowrap!important;}
+  html body .af-pCard .af-pActions .af-mini svg,
+  html body .af-pCard .af-mini svg{width:17px!important;height:17px!important;min-width:17px!important;flex-basis:17px!important;}
+}
+
+@media (max-width:380px){
+  html body header .header-utility-inner{padding:7px 8px!important;}
+  html body header .utility-right{gap:6px!important;}
+  html body header .utility-showroom-link,
+  html body header #openFinance.utility-finance-btn,
+  html body header button#openFinance{height:38px!important;min-height:38px!important;max-height:38px!important;font-size:10.25px!important;padding:0 6px!important;}
+  html body header .header-row{grid-template-columns:78px minmax(0,1fr) 78px!important;padding:7px 8px!important;}
+  html body header .header-logo-img{height:42px!important;max-width:min(134px,40vw)!important;}
+  html body header .icon-btn{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;}
+  html body header .lang-toggle-mini{height:36px!important;}
+  html body header .lang-toggle-mini button{height:30px!important;min-width:25px!important;font-size:9.5px!important;padding:0 5px!important;}
+  html body .af-pCard .af-pImg,
+  html body .af-pCard .p-media{max-height:218px!important;}
+  html body .af-pCard .af-pTitle{font-size:15px!important;}
+  html body .af-pCard .af-pHint{font-size:12px!important;}
+  html body .af-pCard .af-pActions .af-mini,
+  html body .af-pCard .af-mini.af-phone-btn,
+  html body .af-pCard .af-mini.af-message-btn{height:42px!important;min-height:42px!important;max-height:42px!important;font-size:10.75px!important;padding:0 6px!important;gap:5px!important;}
+  html body .af-pCard .af-pActions .af-mini svg,
+  html body .af-pCard .af-mini svg{width:15px!important;height:15px!important;min-width:15px!important;flex-basis:15px!important;}
+}
+</style>
+
 </body>
 </html>
