@@ -12580,5 +12580,190 @@ html body .af-pCard .af-mini span{
   else syncShowroomOnly();
 })();
 </script>
+
+
+<!-- SNRG MOBILE DISPLAY FINAL PERFECTION LOCK — 2026-06-01 -->
+<style id="snrg-mobile-display-final-perfection-20260601">
+/* All changes below are mobile-only unless explicitly noted for Home/logo scroll behavior. */
+@media (max-width:640px){
+  html,body{max-width:100vw!important;overflow-x:hidden!important;scroll-padding-top:0!important;}
+
+  /* Header CTA strip: no dead air above, CTAs locked at the true top */
+  html body header{
+    display:flex!important;flex-direction:column!important;gap:0!important;
+    margin:0!important;padding:0!important;top:0!important;min-height:0!important;
+    overflow:visible!important;background:#F6F3EE!important;
+  }
+  html body header .header-utility{
+    order:0!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important;
+    line-height:1!important;border-bottom:0!important;background:#F6F3EE!important;
+  }
+  html body header .header-utility-inner{
+    width:100%!important;max-width:none!important;margin:0!important;padding:0 8px 3px!important;
+    min-height:0!important;height:auto!important;display:block!important;line-height:1!important;
+  }
+  html body header .utility-left,
+  html body header .utility-address,
+  html body header .utility-phone,
+  html body header a.utility-phone{display:none!important;width:0!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;}
+  html body header .utility-right{
+    width:100%!important;margin:0!important;padding:0!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:7px!important;align-items:start!important;
+  }
+  html body header .utility-showroom-link,
+  html body header #openFinance.utility-finance-btn,
+  html body header button#openFinance{
+    width:100%!important;min-width:0!important;max-width:none!important;height:38px!important;min-height:38px!important;max-height:38px!important;
+    margin:0!important;padding:0 8px!important;border-radius:999px!important;box-sizing:border-box!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+    font-size:10.8px!important;line-height:1!important;font-weight:950!important;letter-spacing:-.025em!important;
+    white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;text-align:center!important;
+  }
+
+  /* Main mobile nav: bigger logo, tighter row, zero wasted padding */
+  html body header .header-container{order:1!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;}
+  html body header .header-row{
+    display:grid!important;grid-template-columns:72px minmax(0,1fr) 72px!important;align-items:center!important;
+    height:58px!important;min-height:58px!important;max-height:58px!important;margin:0!important;padding:0 8px 3px!important;gap:4px!important;
+  }
+  html body header .brand{height:58px!important;min-height:58px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+  html body header .logo-wrap{height:58px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;}
+  html body header .header-logo-img{height:58px!important;max-height:58px!important;width:auto!important;max-width:min(188px,53vw)!important;object-fit:contain!important;display:block!important;}
+  html body header .mobile-left-actions,
+  html body header .mobile-right-actions{display:flex!important;align-items:center!important;gap:4px!important;margin:0!important;padding:0!important;}
+  html body header .mobile-left-actions{justify-content:flex-start!important;}
+  html body header .mobile-right-actions{justify-content:flex-end!important;}
+  html body header .icon-btn{width:33px!important;height:33px!important;min-width:33px!important;min-height:33px!important;border-radius:10px!important;margin:0!important;padding:0!important;}
+  html body header .icon-btn svg{width:18px!important;height:18px!important;}
+  html body header .lang-toggle-mini{height:33px!important;margin:0!important;padding:2px!important;border-radius:10px!important;}
+  html body header .lang-toggle-mini button{height:27px!important;min-width:22px!important;padding:0 4px!important;font-size:8.8px!important;font-weight:950!important;}
+
+  /* Remove any blank gap below header and pull first content up cleanly */
+  html body main{margin-top:0!important;padding-top:0!important;}
+  html body section[data-page="home"].hero{margin-top:0!important;padding-top:2px!important;padding-bottom:8px!important;}
+  html body .hero-surface{margin-top:0!important;padding-top:0!important;}
+  html body .hero-inner{padding-top:0!important;padding-bottom:14px!important;min-height:auto!important;}
+  html body .hero-glass{margin-top:0!important;}
+
+  /* Shop by room — slightly larger, clean readable titles/subtitles on every mobile size */
+  html body .shop-by-room{padding-top:14px!important;margin-top:0!important;}
+  html body .shop-by-room .section-head{margin-bottom:9px!important;}
+  html body .shop-by-room .section-head h2{font-size:clamp(28px,8.2vw,34px)!important;line-height:1.02!important;margin:0 0 6px!important;}
+  html body .shop-by-room .section-head .lede{font-size:14.4px!important;line-height:1.38!important;margin:0!important;}
+  html body .shop-by-room .products{gap:11px!important;margin-top:8px!important;grid-template-columns:1fr 1fr!important;}
+  html body .shop-by-room .p-card{border-radius:15px!important;overflow:hidden!important;}
+  html body .shop-by-room .p-media{aspect-ratio:4/3!important;max-height:142px!important;}
+  html body .shop-by-room .p-media img{object-fit:cover!important;padding:0!important;}
+  html body .shop-by-room .p-body{padding:10px 10px 11px!important;}
+  html body .shop-by-room .p-title{
+    font-size:15.8px!important;line-height:1.13!important;font-weight:850!important;letter-spacing:-.025em!important;
+    margin:0 0 5px!important;padding:0 0 6px!important;height:auto!important;min-height:0!important;max-height:none!important;
+    display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;
+  }
+  html body .shop-by-room .p-meta{
+    font-size:13.2px!important;line-height:1.2!important;font-weight:650!important;color:rgba(20,20,22,.68)!important;
+    height:auto!important;min-height:0!important;max-height:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important;
+  }
+
+  /* Product cards/images — slightly minimized, cleaner mobile fit, no sentence ellipses */
+  html body .products:has(.af-pCard),
+  html body #collectionGrid,
+  html body #readyToday,
+  html body .collection-grid,
+  html body .product-grid{grid-template-columns:1fr!important;gap:10px!important;}
+  html body article.af-pCard,
+  html body .af-pCard.card.p-card,
+  html body .af-pCard{border-radius:15px!important;box-shadow:0 6px 18px rgba(26,26,26,.06)!important;}
+  html body .af-pCard .af-pImg,
+  html body .af-pCard .p-media{aspect-ratio:16/8.6!important;max-height:176px!important;min-height:0!important;background:#F1EEE8!important;}
+  html body .af-pCard .af-pImg img,
+  html body .af-pCard .p-media img{object-fit:contain!important;padding:6px!important;background:#F1EEE8!important;}
+  html body .af-pCard .af-pBody{padding:9px 11px 11px!important;}
+  html body .af-pCard .af-pTitle,
+  html body .af-pCard .af-pHint,
+  html body .p-card .p-title,
+  html body .p-card .p-meta,
+  html body .section p.lede,
+  html body .showroomX-sub,
+  html body .showroomX-head .lede{
+    height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;text-overflow:clip!important;
+    white-space:normal!important;display:block!important;-webkit-line-clamp:unset!important;-webkit-box-orient:unset!important;
+  }
+  html body .af-pCard .af-pTitle{font-size:14px!important;line-height:1.18!important;margin:0 0 5px!important;padding:0 0 6px!important;}
+  html body .af-pCard .af-pHint{font-size:11.5px!important;line-height:1.28!important;margin:0!important;}
+  html body .af-pCard .af-pActions{grid-template-columns:1fr 1fr!important;gap:7px!important;margin-top:8px!important;}
+  html body .af-pCard .af-pActions .af-mini,
+  html body .af-pCard .af-mini.af-phone-btn,
+  html body .af-pCard .af-mini.af-message-btn{height:38px!important;min-height:38px!important;max-height:38px!important;font-size:10.4px!important;border-radius:12px!important;padding:0 5px!important;}
+
+  /* Home page must not show the collection/specials image at bottom. */
+  html body section[data-page="home"].active ~ section[data-page="collection"],
+  html body section[data-page="home"].active ~ section[data-page="collection"] #salePromo,
+  html body section[data-page="home"].active ~ section[data-page="collection"] .sale-promo,
+  html body.snrg-on-home section[data-page="collection"],
+  html body.snrg-on-home #salePromo,
+  html body.snrg-on-home .sale-promo{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;}
+
+  /* Showroom route must be showroom-only on mobile — no clearance/specials/collection bleed. */
+  html body.snrg-showroom-only main > [data-page]:not([data-page="showroom"]),
+  html body.snrg-showroom-only #salePromo,
+  html body.snrg-showroom-only .sale-promo,
+  html body.snrg-showroom-only #collectionGrid,
+  html body.snrg-showroom-only .collection-layout,
+  html body.snrg-showroom-only #collectionTitle,
+  html body.snrg-showroom-only #collectionSubtitle,
+  html body.snrg-showroom-only #resultCount{display:none!important;visibility:hidden!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;}
+  html body.snrg-showroom-only main > [data-page="showroom"]{display:block!important;visibility:visible!important;height:auto!important;}
+  html body.snrg-showroom-only .showroomX{margin-top:0!important;padding-top:10px!important;}
+}
+
+@media (max-width:380px){
+  html body header .header-utility-inner{padding:0 6px 3px!important;}
+  html body header .utility-right{gap:5px!important;}
+  html body header .utility-showroom-link,
+  html body header #openFinance.utility-finance-btn,
+  html body header button#openFinance{height:37px!important;min-height:37px!important;max-height:37px!important;font-size:9.9px!important;padding:0 5px!important;}
+  html body header .header-row{grid-template-columns:68px minmax(0,1fr) 68px!important;height:56px!important;min-height:56px!important;max-height:56px!important;padding:0 6px 3px!important;}
+  html body header .header-logo-img{height:56px!important;max-height:56px!important;max-width:min(176px,54vw)!important;}
+  html body header .logo-wrap,html body header .brand{height:56px!important;min-height:56px!important;}
+  html body .shop-by-room .p-title{font-size:14.6px!important;}
+  html body .shop-by-room .p-meta{font-size:12.4px!important;}
+  html body .af-pCard .af-pImg,html body .af-pCard .p-media{max-height:162px!important;}
+}
+</style>
+<script id="snrg-home-logo-top-final-20260601">
+(function(){
+  function isHomeHash(){ return !location.hash || /^#\/?home(?:\?|$)/.test(location.hash); }
+  function syncBodyRouteFlags(){
+    document.body.classList.toggle('snrg-on-home', isHomeHash());
+    document.body.classList.toggle('snrg-showroom-only', /^#\/?showroom(?:\?|$)/.test(location.hash || '') && window.matchMedia('(max-width:640px)').matches);
+    if(isHomeHash()){
+      document.querySelectorAll('main > [data-page]').forEach(function(el){ el.style.display=''; });
+    }
+  }
+  function goTopHome(e){
+    var a = e.target && e.target.closest && e.target.closest('a[href="#/home"], a.brand, [data-nav][href="#/home"]');
+    if(!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    document.querySelectorAll('main > [data-page]').forEach(function(el){ el.style.display=''; });
+    document.body.classList.remove('snrg-showroom-only');
+    document.body.classList.add('snrg-on-home');
+    if(location.hash !== '#/home'){
+      location.hash = '#/home';
+      setTimeout(function(){ window.scrollTo({top:0,left:0,behavior:'smooth'}); }, 0);
+    }else{
+      try{ if(typeof route === 'function') route(); }catch(_e){}
+      window.scrollTo({top:0,left:0,behavior:'smooth'});
+    }
+  }
+  document.addEventListener('click', goTopHome, true);
+  window.addEventListener('hashchange', function(){ syncBodyRouteFlags(); if(isHomeHash()) setTimeout(function(){ window.scrollTo(0,0); },0); });
+  window.addEventListener('resize', syncBodyRouteFlags, {passive:true});
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncBodyRouteFlags, {once:true});
+  else syncBodyRouteFlags();
+})();
+</script>
+
 </body>
 </html>
