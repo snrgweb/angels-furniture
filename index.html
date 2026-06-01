@@ -763,6 +763,292 @@ article.af-pCard {
 }
 </style>
 
+
+
+
+
+
+
+<style id="snrg-final-showroom-product-card-lock-v5">
+/* ======================================================================
+   FINAL LOCK — HEADER SHOWROOM + PRODUCT CTA ALIGNMENT
+   This is intentionally last in <head> to beat older overrides.
+   ====================================================================== */
+
+/* ---------- Desktop/laptop showroom access: force it visible from tablet-up ---------- */
+@media (min-width:981px){
+  html body header .header-row{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:18px!important;
+    padding:12px 0!important;
+  }
+  html body header .mobile-left-actions,
+  html body header .mobile-right-actions,
+  html body header .mobile-showroom-link{
+    display:none!important;
+  }
+  html body header .brand{
+    flex:0 0 auto!important;
+    display:flex!important;
+    align-items:center!important;
+    min-width:0!important;
+  }
+  html body header .header-right{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:10px!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+  }
+  html body header nav.primary{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:clamp(6px,1vw,14px)!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    font-size:clamp(12px,1.02vw,15px)!important;
+  }
+  html body header nav.primary a{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:40px!important;
+    padding:9px clamp(8px,.9vw,13px)!important;
+    white-space:nowrap!important;
+    flex:0 0 auto!important;
+    border-radius:999px!important;
+  }
+  html body header nav.primary .nav-showroom-link,
+  html body header .utility-showroom-link{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:7px!important;
+    min-height:40px!important;
+    padding:9px 14px!important;
+    border-radius:999px!important;
+    color:#111!important;
+    background:linear-gradient(180deg,#fff,#f8f3ea)!important;
+    border:1px solid rgba(201,168,106,.55)!important;
+    box-shadow:0 10px 24px rgba(0,0,0,.08)!important;
+    font-weight:900!important;
+    letter-spacing:-.02em!important;
+    text-decoration:none!important;
+  }
+  html body header nav.primary .nav-showroom-link span,
+  html body header .utility-showroom-link span{
+    display:inline-block!important;
+    transition:transform 160ms cubic-bezier(.2,.8,.2,1)!important;
+  }
+  html body header nav.primary .nav-showroom-link:hover span,
+  html body header .utility-showroom-link:hover span{
+    transform:translateX(3px)!important;
+  }
+  html body header .header-actions{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:8px!important;
+    flex:0 0 auto!important;
+  }
+  html body header .header-actions .icon-btn{
+    width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  }
+  html body header .header-logo-img{
+    height:clamp(48px,5vw,70px)!important;
+    width:auto!important;
+    max-width:clamp(150px,16vw,240px)!important;
+  }
+}
+
+/* Laptop widths were being caught between old mobile and desktop rules. */
+@media (min-width:981px) and (max-width:1190px){
+  html body header .header-container{padding-inline:14px!important;}
+  html body header nav.primary{gap:5px!important;font-size:12px!important;}
+  html body header nav.primary a{padding:8px 8px!important;min-height:38px!important;}
+  html body header nav.primary .nav-showroom-link{padding:8px 10px!important;}
+  html body header .header-actions{gap:5px!important;}
+  html body header .header-actions .icon-btn{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;}
+  html body header .lang-toggle-mini button{padding:6px 7px!important;font-size:11px!important;}
+}
+
+/* Mobile showroom pill stays clean and usable. */
+@media (max-width:980px){
+  html body header .mobile-showroom-link{
+    grid-column:3!important;
+    grid-row:1!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:5px!important;
+    min-width:0!important;
+    max-width:100%!important;
+    min-height:38px!important;
+    padding:8px 10px!important;
+    border-radius:999px!important;
+    background:#fff!important;
+    border:1px solid rgba(201,168,106,.55)!important;
+    box-shadow:0 8px 18px rgba(0,0,0,.07)!important;
+    font-size:12px!important;
+    font-weight:900!important;
+    letter-spacing:-.02em!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  html body header .mobile-showroom-link b{font-size:14px!important;line-height:1!important;}
+}
+@media (max-width:390px){
+  html body header .mobile-showroom-link{font-size:11px!important;padding:7px 8px!important;}
+  html body header .mobile-showroom-link span{max-width:68px!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+}
+
+/* ---------- Product card layout: equal heights + CTA buttons locked to identical positions ---------- */
+html body .products,
+html body #readyToday,
+html body #newArrivals,
+html body .collection-grid,
+html body .product-grid{
+  align-items:stretch!important;
+}
+html body article.af-pCard,
+html body .af-pCard.p-card{
+  display:flex!important;
+  flex-direction:column!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+html body .af-pImg{
+  flex:0 0 auto!important;
+}
+html body .af-pBody{
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:18px 20px 20px!important;
+  gap:0!important;
+  overflow:visible!important;
+}
+html body .af-pTitle{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+  min-height:54px!important;
+  max-height:54px!important;
+  margin:0 0 12px!important;
+  padding:0 0 12px!important;
+  border-bottom:1px solid rgba(0,0,0,.08)!important;
+  font-size:20px!important;
+  line-height:1.22!important;
+  font-weight:900!important;
+  letter-spacing:-.03em!important;
+}
+html body .af-pHint{
+  display:block!important;
+  min-height:50px!important;
+  max-height:50px!important;
+  overflow:hidden!important;
+  margin:0 0 16px!important;
+  color:rgba(26,26,26,.66)!important;
+  font-size:17px!important;
+  line-height:1.35!important;
+  font-weight:500!important;
+}
+html body .af-pActions{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:12px!important;
+  width:100%!important;
+  margin-top:auto!important;
+  flex:0 0 auto!important;
+  align-self:stretch!important;
+}
+html body .af-pActions .af-mini,
+html body .af-pActions a.af-mini,
+html body .af-pActions button.af-mini{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:56px!important;
+  min-height:56px!important;
+  max-height:56px!important;
+  padding:0 16px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  flex:0 0 56px!important;
+  border-radius:16px!important;
+  box-sizing:border-box!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  line-height:1!important;
+  font-size:16px!important;
+  font-weight:900!important;
+  text-align:center!important;
+}
+html body .af-pActions .af-mini svg{
+  width:22px!important;
+  height:22px!important;
+  margin:0!important;
+  flex:0 0 22px!important;
+}
+html body .af-pActions .af-phone-btn{
+  background:#fff!important;
+  color:#050505!important;
+  border:1px solid rgba(0,0,0,.12)!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.04)!important;
+}
+html body .af-pActions .af-message-btn{
+  background:#181818!important;
+  color:#fff!important;
+  border:1px solid #181818!important;
+  box-shadow:0 10px 18px rgba(0,0,0,.12)!important;
+}
+
+@media (min-width:768px) and (max-width:1180px){
+  html body .af-pBody{padding:16px 18px 18px!important;}
+  html body .af-pTitle{font-size:18px!important;min-height:48px!important;max-height:48px!important;}
+  html body .af-pHint{font-size:15px!important;min-height:42px!important;max-height:42px!important;}
+  html body .af-pActions .af-mini{height:52px!important;min-height:52px!important;max-height:52px!important;flex-basis:52px!important;font-size:14px!important;border-radius:15px!important;}
+  html body .af-pActions .af-mini svg{width:20px!important;height:20px!important;flex-basis:20px!important;}
+}
+@media (max-width:767px){
+  html body .af-pBody{padding:14px 14px 16px!important;}
+  html body .af-pTitle{font-size:18px!important;min-height:46px!important;max-height:46px!important;margin-bottom:10px!important;padding-bottom:10px!important;}
+  html body .af-pHint{display:none!important;}
+  html body .af-pActions{gap:10px!important;margin-top:2px!important;}
+  html body .af-pActions .af-mini{height:54px!important;min-height:54px!important;max-height:54px!important;flex-basis:54px!important;font-size:15px!important;border-radius:16px!important;}
+}
+@media (max-width:360px){
+  html body .af-pActions .af-mini{font-size:13px!important;padding:0 10px!important;}
+  html body .af-pActions .af-mini svg{width:19px!important;height:19px!important;flex-basis:19px!important;}
+}
+
+/* ---------- Showroom section/popup page mobile perfection ---------- */
+html body .showroomX{padding:clamp(18px,4vw,34px) 0 clamp(36px,6vw,58px)!important;}
+html body .showroomX .container{padding-inline:clamp(14px,4vw,28px)!important;}
+html body .showroomX-head{max-width:900px!important;margin:0 auto 18px!important;text-align:center!important;align-items:center!important;}
+html body .showroomX-head h2{font-size:clamp(30px,5vw,54px)!important;text-align:center!important;}
+html body .showroomX-head .lede{max-width:720px!important;text-align:center!important;font-size:clamp(14px,2.8vw,17px)!important;}
+html body .showroomX-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;max-width:1100px!important;width:100%!important;margin:0 auto!important;}
+html body .showroomX-card{min-width:0!important;width:100%!important;}
+@media (max-width:820px){
+  html body .showroomX-grid{grid-template-columns:1fr!important;gap:12px!important;}
+  html body .showroomX-card{padding:15px 15px!important;border-radius:18px!important;min-height:72px!important;}
+  html body .showroomX-sub{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;}
+}
+</style>
+
 </head>
 <body>
 <script>
@@ -793,6 +1079,7 @@ window.scrollTo(0, 0);
 </div>
 <div class="utility-right">
 <a aria-label="Call (346) 867-1155" class="utility-phone" href="tel:+13468671155">(346) 867-1155</a>
+<a aria-label="Visit the showroom" class="utility-showroom-link snrg-showroom-top" href="#/showroom" data-nav="">Visit Showroom <span aria-hidden="true">→</span></a>
 <button aria-label="Apply for financing" class="utility-finance-btn" id="openFinance" type="button" data-cta="primary">
         Apply for Financing
       </button>
@@ -946,7 +1233,7 @@ window.scrollTo(0, 0);
 <strong data-i18n="t026" style="font-size:14px;">Showroom</strong>
 <p class="subtle" data-i18n="t027" style="margin:8px 0 0;">Visit us in Houston. Pickup available.</p>
 <div style="display:grid;gap:10px;margin-top:12px;">
-<button class="btn primary full" data-go="#/showroom" data-i18n="t028">Visit Angel&#8217;s Furniture</button>
+<button class="btn primary full mobile-menu-showroom" data-go="#/showroom" data-i18n="t028">Visit Angel&#8217;s Furniture <span aria-hidden="true">→</span></button>
 </div>
 </div>
 </div>
@@ -11423,5 +11710,625 @@ html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;s
   window.addEventListener('hashchange',clean);
 })();
 </script>
+<style id="snrg-perfect-product-showroom-final-v4">
+/* ===== FINAL PASS: perfectly uniform product CTAs + showroom header link ===== */
+html body .af-pCard.card.p-card,
+html body article.af-pCard{
+  display:flex!important;
+  flex-direction:column!important;
+  height:100%!important;
+  overflow:hidden!important;
+  border-radius:20px!important;
+  background:#fff!important;
+}
+html body .af-pCard .af-pImg,
+html body .af-pCard .p-media{
+  flex:0 0 auto!important;
+}
+html body .af-pCard .af-pBody{
+  display:flex!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  padding:18px 20px 20px!important;
+  overflow:visible!important;
+}
+html body .af-pCard .af-pTitle{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+  min-height:52px!important;
+  margin:0 0 12px!important;
+  padding:0 0 14px!important;
+  border-bottom:1px solid rgba(0,0,0,.08)!important;
+  font-size:20px!important;
+  line-height:1.22!important;
+  letter-spacing:-.02em!important;
+}
+html body .af-pCard .af-pHint{
+  display:block!important;
+  min-height:48px!important;
+  margin:0 0 16px!important;
+  color:rgba(26,26,26,.66)!important;
+  font-size:18px!important;
+  line-height:1.36!important;
+}
+html body .af-pCard .af-pActions{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:12px!important;
+  width:100%!important;
+  margin-top:auto!important;
+  align-self:stretch!important;
+}
+html body .af-pCard .af-mini,
+html body .af-pCard .af-phone-btn,
+html body .af-pCard .af-message-btn{
+  width:100%!important;
+  min-width:0!important;
+  height:56px!important;
+  min-height:56px!important;
+  max-height:56px!important;
+  padding:0 16px!important;
+  border-radius:16px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  font-size:16px!important;
+  font-weight:850!important;
+  line-height:1!important;
+  letter-spacing:-.01em!important;
+  box-sizing:border-box!important;
+}
+html body .af-pCard .af-mini svg{
+  width:24px!important;
+  height:24px!important;
+  min-width:24px!important;
+  flex:0 0 24px!important;
+  margin:0!important;
+}
+@media (min-width:768px){
+  html body #readyToday,
+  html body #collectionGrid,
+  html body .products:has(.af-pCard){
+    align-items:stretch!important;
+  }
+}
+@media (min-width:768px) and (max-width:1180px){
+  html body .af-pCard .af-pTitle{font-size:17px!important;min-height:46px!important;}
+  html body .af-pCard .af-pHint{font-size:15px!important;min-height:42px!important;}
+  html body .af-pCard .af-mini{height:50px!important;min-height:50px!important;max-height:50px!important;font-size:14px!important;border-radius:14px!important;}
+  html body .af-pCard .af-mini svg{width:20px!important;height:20px!important;min-width:20px!important;flex-basis:20px!important;}
+}
+@media (max-width:640px){
+  html body .af-pCard .af-pBody{padding:15px 15px 17px!important;}
+  html body .af-pCard .af-pTitle{
+    min-height:auto!important;
+    font-size:18px!important;
+    line-height:1.22!important;
+    margin-bottom:10px!important;
+    padding-bottom:12px!important;
+  }
+  html body .af-pCard .af-pHint{
+    display:block!important;
+    min-height:auto!important;
+    margin-bottom:14px!important;
+    font-size:15px!important;
+    line-height:1.34!important;
+  }
+  html body .af-pCard .af-mini{height:52px!important;min-height:52px!important;max-height:52px!important;font-size:15px!important;border-radius:15px!important;}
+}
+
+/* Desktop/top showroom CTA */
+html body .utility-showroom-link,
+html body .nav-showroom-link,
+html body .mobile-showroom-link{
+  -webkit-tap-highlight-color:rgba(201,168,106,.18)!important;
+}
+html body .utility-showroom-link{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  min-height:38px!important;padding:9px 15px!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#1a1a1a,#2b2925)!important;color:#fff!important;
+  border:1px solid rgba(201,168,106,.42)!important;box-shadow:0 8px 22px rgba(0,0,0,.14)!important;
+  font-size:13px!important;font-weight:850!important;letter-spacing:-.01em!important;white-space:nowrap!important;text-decoration:none!important;
+}
+html body .utility-showroom-link span{font-size:16px!important;line-height:1!important;color:#C9A86A!important;transition:transform 160ms ease!important;}
+html body .utility-showroom-link:hover span{transform:translateX(3px)!important;}
+html body nav.primary .nav-showroom-link{
+  display:inline-flex!important;align-items:center!important;gap:7px!important;padding:10px 14px!important;border-radius:999px!important;
+  background:rgba(201,168,106,.14)!important;border:1px solid rgba(201,168,106,.35)!important;color:#111!important;
+  font-weight:850!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
+html body nav.primary .nav-showroom-link span{color:#9d7b3a!important;font-weight:950!important;transition:transform 160ms ease!important;}
+html body nav.primary .nav-showroom-link:hover span{transform:translateX(3px)!important;}
+
+/* Mobile header has a dedicated compact showroom pill in the open center slot */
+html body .mobile-showroom-link{display:none!important;}
+@media (max-width:980px){
+  html body header .header-row{
+    grid-template-columns:auto auto minmax(78px,1fr) auto auto auto!important;
+  }
+  html body .mobile-showroom-link{
+    grid-column:3!important;grid-row:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+    min-width:0!important;width:100%!important;max-width:128px!important;justify-self:center!important;
+    height:38px!important;padding:0 10px!important;border-radius:999px!important;background:#1a1a1a!important;color:#fff!important;
+    border:1px solid rgba(201,168,106,.48)!important;box-shadow:0 6px 16px rgba(0,0,0,.16)!important;
+    font-size:12px!important;font-weight:900!important;letter-spacing:-.02em!important;text-decoration:none!important;white-space:nowrap!important;overflow:hidden!important;
+  }
+  html body .mobile-showroom-link b{color:#C9A86A!important;font-size:15px!important;line-height:1!important;}
+}
+@media (max-width:420px){
+  html body header .header-row{grid-template-columns:auto auto minmax(34px,1fr) auto auto auto!important;column-gap:5px!important;}
+  html body .mobile-showroom-link{width:38px!important;min-width:38px!important;max-width:38px!important;padding:0!important;border-radius:50%!important;}
+  html body .mobile-showroom-link span{display:none!important;}
+  html body .mobile-showroom-link b{font-size:18px!important;}
+}
+
+/* Showroom route/popup section mobile perfection */
+html body .showroomX{overflow:hidden!important;padding:clamp(22px,5vw,42px) 0 clamp(34px,7vw,58px)!important;}
+html body .showroomX .container{max-width:1180px!important;}
+html body .showroomX-head{max-width:860px!important;margin:0 auto 18px!important;padding:0!important;text-align:center!important;}
+html body .showroomX-head h2{font-size:clamp(32px,8vw,56px)!important;line-height:1.02!important;letter-spacing:-.045em!important;}
+html body .showroomX-head .lede{font-size:clamp(15px,3.4vw,17px)!important;line-height:1.45!important;max-width:58ch!important;}
+html body .showroomX-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;width:100%!important;max-width:1100px!important;}
+html body .showroomX-card{min-width:0!important;width:100%!important;min-height:76px!important;padding:16px!important;border-radius:20px!important;}
+html body .showroomX-sub{white-space:normal!important;overflow:visible!important;text-overflow:unset!important;display:block!important;word-break:normal!important;overflow-wrap:anywhere!important;}
+html body .showroomX-arrow{transition:transform 160ms ease!important;}
+html body .showroomX-card:hover .showroomX-arrow{transform:translateX(3px)!important;}
+@media (max-width:760px){
+  html body .showroomX-grid{grid-template-columns:1fr!important;gap:12px!important;}
+  html body .showroomX-card{min-height:68px!important;padding:14px 14px!important;gap:12px!important;border-radius:18px!important;box-shadow:0 10px 28px rgba(0,0,0,.07)!important;}
+  html body .showroomX-ic{width:42px!important;height:42px!important;border-radius:14px!important;}
+  html body .showroomX-title{font-size:14px!important;}
+  html body .showroomX-sub{font-size:12.5px!important;line-height:1.32!important;}
+  html body .showroomX-card.is-wide{grid-column:auto!important;}
+  html body .showroomX-note{margin-top:12px!important;gap:8px!important;}
+  html body .showroomX-note .pill{width:100%!important;justify-content:center!important;text-align:center!important;white-space:normal!important;}
+}
+@media (max-width:360px){
+  html body .showroomX-card{padding:13px 12px!important;gap:10px!important;}
+  html body .showroomX-ic{width:38px!important;height:38px!important;}
+  html body .showroomX-arrow{font-size:16px!important;}
+}
+
+/* final header fit on desktop after adding showroom CTA */
+@media (min-width:1100px){
+  html body .header-right{gap:8px!important;min-width:0!important;}
+  html body nav.primary{gap:3px!important;min-width:0!important;flex:1 1 auto!important;}
+  html body nav.primary a{padding:9px 10px!important;font-size:14px!important;}
+  html body .header-actions{gap:6px!important;}
+}
+@media (min-width:1240px){
+  html body nav.primary{gap:6px!important;}
+  html body nav.primary a{padding:10px 12px!important;font-size:15px!important;}
+}
+</style>
+
+<style id="snrg-final-header-card-lock-v6">
+/* FINAL HARD LOCK: one showroom CTA only (top utility strip), no duplicate nav/mobile showroom pills */
+html body header nav.primary .nav-showroom-link,
+html body header .mobile-showroom-link{
+  display:none!important;
+  visibility:hidden!important;
+  width:0!important;
+  height:0!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:0!important;
+  max-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+}
+html body header .header-utility{display:block!important;background:#f6f3ee!important;border-bottom:1px solid rgba(26,26,26,.08)!important;}
+html body header .header-utility-inner{max-width:1280px!important;margin:0 auto!important;padding:9px clamp(14px,3vw,28px)!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;min-width:0!important;}
+html body header .utility-left{display:flex!important;align-items:center!important;min-width:0!important;flex:0 1 auto!important;}
+html body header .utility-right{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;min-width:0!important;flex:0 0 auto!important;}
+html body header .utility-address{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:42px!important;max-width:min(460px,45vw)!important;padding:0 16px!important;border-radius:999px!important;background:#fff!important;border:1px solid rgba(0,0,0,.10)!important;box-shadow:0 5px 16px rgba(0,0,0,.04)!important;color:rgba(26,26,26,.78)!important;font-size:13px!important;font-weight:750!important;line-height:1!important;white-space:nowrap!important;text-decoration:none!important;overflow:hidden!important;}
+html body header .utility-address .addr-text{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;}
+html body header .utility-pin{width:14px!important;height:14px!important;flex:0 0 14px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;}
+html body header .utility-showroom-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:42px!important;padding:0 17px!important;border-radius:999px!important;background:linear-gradient(180deg,#fff,#fbf7ef)!important;color:#111!important;border:1px solid rgba(201,168,106,.62)!important;box-shadow:0 10px 24px rgba(0,0,0,.07)!important;font-size:13px!important;font-weight:900!important;letter-spacing:-.01em!important;line-height:1!important;white-space:nowrap!important;text-decoration:none!important;}
+html body header .utility-showroom-link span{display:inline-block!important;color:#b18a3d!important;font-size:17px!important;line-height:1!important;transition:transform 160ms cubic-bezier(.2,.8,.2,1)!important;}
+html body header .utility-showroom-link:hover span{transform:translateX(3px)!important;}
+html body header #openFinance.utility-finance-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;padding:0 18px!important;border-radius:999px!important;background:#1a1a1a!important;color:#fff!important;border:1px solid #1a1a1a!important;box-shadow:0 8px 20px rgba(0,0,0,.12)!important;font-size:13px!important;font-weight:900!important;line-height:1!important;white-space:nowrap!important;}
+html body header .header-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:clamp(10px,1.4vw,18px)!important;padding:12px 0!important;}
+html body header .header-right{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex:1 1 auto!important;min-width:0!important;}
+html body header nav.primary{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(6px,.85vw,14px)!important;flex:1 1 auto!important;min-width:0!important;}
+html body header nav.primary a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:8px clamp(7px,.8vw,12px)!important;border-radius:999px!important;font-size:clamp(13px,1.05vw,16px)!important;font-weight:750!important;line-height:1!important;letter-spacing:-.015em!important;white-space:nowrap!important;}
+html body header .header-logo-img{height:clamp(54px,5vw,72px)!important;width:auto!important;max-width:clamp(160px,16vw,235px)!important;object-fit:contain!important;}
+html body header .header-actions{display:flex!important;align-items:center!important;gap:7px!important;flex:0 0 auto!important;}
+html body header .header-actions .icon-btn{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;border-radius:13px!important;}
+@media (min-width:981px) and (max-width:1220px){
+  html body header .header-utility-inner{padding:8px 14px!important;gap:8px!important;}
+  html body header .utility-address{max-width:390px!important;min-height:40px!important;padding:0 13px!important;font-size:12px!important;}
+  html body header .utility-showroom-link{min-height:40px!important;padding:0 14px!important;font-size:12px!important;}
+  html body header #openFinance.utility-finance-btn{min-height:40px!important;padding:0 15px!important;font-size:12px!important;}
+  html body header .header-row{gap:9px!important;padding:10px 0!important;}
+  html body header nav.primary{gap:4px!important;}
+  html body header nav.primary a{font-size:13px!important;padding:8px 7px!important;min-height:38px!important;}
+  html body header .header-logo-img{height:58px!important;max-width:172px!important;}
+  html body header .header-actions{gap:5px!important;}
+  html body header .header-actions .icon-btn{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;}
+  html body header .lang-toggle-mini button{font-size:11px!important;padding:5px 7px!important;}
+}
+@media (max-width:980px){
+  html body header .header-utility-inner{justify-content:space-between!important;padding:7px 10px!important;gap:7px!important;}
+  html body header .utility-left{flex:1 1 auto!important;min-width:0!important;}
+  html body header .utility-right{display:flex!important;gap:7px!important;flex:0 0 auto!important;}
+  html body header .utility-phone{display:none!important;}
+  html body header .utility-address{max-width:100%!important;min-height:36px!important;padding:0 10px!important;font-size:11px!important;}
+  html body header .utility-pin{width:12px!important;height:12px!important;flex-basis:12px!important;}
+  html body header .utility-showroom-link{min-height:36px!important;padding:0 11px!important;font-size:11px!important;gap:6px!important;}
+  html body header .utility-showroom-link span{font-size:14px!important;}
+  html body header #openFinance.utility-finance-btn{min-height:36px!important;padding:0 12px!important;font-size:11px!important;}
+  html body header .header-row{display:grid!important;grid-template-columns:auto 1fr auto!important;gap:8px!important;padding:9px 12px!important;}
+  html body header .mobile-left-actions{display:flex!important;grid-column:1!important;grid-row:1!important;justify-content:flex-start!important;gap:5px!important;}
+  html body header .brand{grid-column:2!important;grid-row:1!important;justify-content:center!important;min-width:0!important;}
+  html body header .mobile-right-actions{display:flex!important;grid-column:3!important;grid-row:1!important;justify-content:flex-end!important;gap:5px!important;}
+  html body header .header-right{display:none!important;}
+  html body header nav.primary{display:none!important;}
+  html body header .header-logo-img{height:clamp(44px,12vw,62px)!important;max-width:clamp(138px,38vw,196px)!important;}
+  html body header .icon-btn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;}
+}
+@media (max-width:430px){
+  html body header .header-utility-inner{padding:6px 8px!important;gap:5px!important;}
+  html body header .utility-address{min-height:34px!important;padding:0 8px!important;font-size:10px!important;max-width:calc(100vw - 178px)!important;}
+  html body header .utility-showroom-link{min-height:34px!important;padding:0 9px!important;font-size:10.5px!important;}
+  html body header #openFinance.utility-finance-btn{min-height:34px!important;padding:0 10px!important;font-size:10.5px!important;}
+  html body header .header-row{padding:8px 10px!important;gap:6px!important;}
+  html body header .header-logo-img{height:44px!important;max-width:136px!important;}
+  html body header .icon-btn{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;}
+  html body header .lang-toggle-mini button{font-size:10px!important;padding:4px 6px!important;}
+}
+@media (max-width:360px){
+  html body header .utility-address{display:none!important;}
+  html body header .header-utility-inner{justify-content:center!important;}
+  html body header .utility-showroom-link,html body header #openFinance.utility-finance-btn{min-height:34px!important;font-size:10.5px!important;}
+  html body header .header-logo-img{max-width:122px!important;}
+}
+/* FINAL HARD LOCK: product card CTA positions identical across all products */
+html body .products,html body #readyToday,html body #collectionGrid,html body .collection-grid,html body .product-grid{align-items:stretch!important;}
+html body .products > *,html body #readyToday > *,html body #collectionGrid > *{height:100%!important;}
+html body article.af-pCard,html body .af-pCard.p-card,html body .af-pCard{display:flex!important;flex-direction:column!important;height:100%!important;min-height:100%!important;overflow:hidden!important;}
+html body .af-pCard .af-pImg,html body .af-pImg{flex:0 0 auto!important;}
+html body .af-pCard .af-pBody,html body .af-pBody{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;padding:18px 20px 20px!important;gap:0!important;}
+html body .af-pCard .af-pTitle,html body .af-pTitle{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;min-height:52px!important;max-height:52px!important;margin:0 0 12px!important;padding:0 0 12px!important;border-bottom:1px solid rgba(0,0,0,.08)!important;font-size:19px!important;line-height:1.18!important;font-weight:900!important;letter-spacing:-.03em!important;}
+html body .af-pCard .af-pHint,html body .af-pHint{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;min-height:46px!important;max-height:46px!important;margin:0 0 16px!important;font-size:16px!important;line-height:1.34!important;color:rgba(26,26,26,.66)!important;font-weight:500!important;}
+html body .af-pCard .af-pActions,html body .af-pActions{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;width:100%!important;margin-top:auto!important;align-self:stretch!important;flex:0 0 auto!important;}
+html body .af-pCard .af-mini,html body .af-pActions .af-mini,html body .af-pActions a.af-mini,html body .af-pActions button.af-mini{width:100%!important;min-width:0!important;max-width:100%!important;height:56px!important;min-height:56px!important;max-height:56px!important;padding:0 16px!important;border-radius:16px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:16px!important;font-weight:900!important;line-height:1!important;letter-spacing:-.01em!important;box-sizing:border-box!important;}
+html body .af-pCard .af-mini svg,html body .af-pActions .af-mini svg{width:22px!important;height:22px!important;min-width:22px!important;flex:0 0 22px!important;margin:0!important;}
+@media (min-width:768px) and (max-width:1180px){
+  html body .af-pCard .af-pBody,html body .af-pBody{padding:16px 18px 18px!important;}
+  html body .af-pCard .af-pTitle,html body .af-pTitle{font-size:17px!important;min-height:48px!important;max-height:48px!important;}
+  html body .af-pCard .af-pHint,html body .af-pHint{font-size:15px!important;min-height:42px!important;max-height:42px!important;}
+  html body .af-pCard .af-mini,html body .af-pActions .af-mini{height:52px!important;min-height:52px!important;max-height:52px!important;font-size:14px!important;border-radius:15px!important;}
+}
+@media (max-width:767px){
+  html body .af-pCard .af-pBody,html body .af-pBody{padding:14px 14px 16px!important;}
+  html body .af-pCard .af-pTitle,html body .af-pTitle{font-size:17px!important;min-height:44px!important;max-height:44px!important;margin-bottom:10px!important;padding-bottom:10px!important;}
+  html body .af-pCard .af-pHint,html body .af-pHint{display:-webkit-box!important;font-size:14px!important;min-height:38px!important;max-height:38px!important;margin-bottom:12px!important;}
+  html body .af-pCard .af-mini,html body .af-pActions .af-mini{height:52px!important;min-height:52px!important;max-height:52px!important;font-size:14px!important;border-radius:15px!important;}
+}
+@media (max-width:380px){
+  html body .af-pCard .af-pTitle,html body .af-pTitle{font-size:16px!important;min-height:42px!important;max-height:42px!important;}
+  html body .af-pCard .af-pHint,html body .af-pHint{font-size:13px!important;min-height:36px!important;max-height:36px!important;}
+  html body .af-pCard .af-mini,html body .af-pActions .af-mini{height:50px!important;min-height:50px!important;max-height:50px!important;font-size:13px!important;padding:0 10px!important;}
+  html body .af-pCard .af-mini svg,html body .af-pActions .af-mini svg{width:19px!important;height:19px!important;min-width:19px!important;flex-basis:19px!important;}
+}
+</style>
+
+
+
+<style id="snrg-product-card-laptop-mobile-master-lock-v8">
+/* SNRG FINAL LOCK — laptop/mobile product card fit, button alignment, zero text/button clipping */
+html body .products,
+html body #readyToday,
+html body #collectionGrid,
+html body .collection-grid,
+html body .product-grid{
+  align-items:stretch!important;
+  grid-auto-rows:1fr!important;
+}
+html body .products > .af-pCard,
+html body #readyToday > .af-pCard,
+html body #collectionGrid > .af-pCard,
+html body .collection-grid > .af-pCard,
+html body .product-grid > .af-pCard{
+  height:100%!important;
+  min-height:0!important;
+}
+html body article.af-pCard,
+html body .af-pCard.card.p-card,
+html body .af-pCard{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:100%!important;
+  overflow:hidden!important;
+  border-radius:20px!important;
+  background:#fff!important;
+}
+html body .af-pCard .af-pImg,
+html body .af-pCard .p-media{
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  overflow:hidden!important;
+}
+html body .af-pCard .af-pBody{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  width:100%!important;
+  display:grid!important;
+  grid-template-rows:auto auto 1fr auto!important;
+  align-content:stretch!important;
+  gap:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+html body .af-pCard .af-pTitle{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:anywhere!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+html body .af-pCard .af-pHint{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:anywhere!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+html body .af-pCard .af-pActions{
+  grid-row:4!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  align-self:end!important;
+  justify-self:stretch!important;
+  margin-top:14px!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+html body .af-pCard .af-pActions .af-mini,
+html body .af-pCard .af-mini.af-phone-btn,
+html body .af-pCard .af-mini.af-message-btn,
+html body .af-pCard a.af-mini,
+html body .af-pCard button.af-mini{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+  line-height:1!important;
+  flex:none!important;
+}
+html body .af-pCard .af-pActions .af-mini svg,
+html body .af-pCard .af-mini svg{
+  flex:0 0 auto!important;
+  margin:0!important;
+}
+html body .af-pCard .af-pActions .af-mini span,
+html body .af-pCard .af-mini span{
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+
+/* Laptop / small desktop: prevent the ugly cropped giant-card look while keeping true desktop untouched */
+@media (min-width:981px) and (max-width:1240px){
+  html body .products:has(.af-pCard),
+  html body #collectionGrid,
+  html body #readyToday,
+  html body .collection-grid,
+  html body .product-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:16px!important;
+  }
+  html body .af-pCard .af-pBody{
+    padding:15px 16px 17px!important;
+  }
+  html body .af-pCard .af-pTitle{
+    min-height:44px!important;
+    max-height:44px!important;
+    margin:0 0 10px!important;
+    padding:0 0 10px!important;
+    font-size:17px!important;
+    line-height:1.22!important;
+    letter-spacing:-.025em!important;
+  }
+  html body .af-pCard .af-pHint{
+    min-height:40px!important;
+    max-height:40px!important;
+    margin:0!important;
+    font-size:14px!important;
+    line-height:1.38!important;
+  }
+  html body .af-pCard .af-pActions{
+    gap:9px!important;
+    margin-top:13px!important;
+  }
+  html body .af-pCard .af-pActions .af-mini,
+  html body .af-pCard .af-mini.af-phone-btn,
+  html body .af-pCard .af-mini.af-message-btn{
+    height:48px!important;
+    min-height:48px!important;
+    max-height:48px!important;
+    padding:0 12px!important;
+    border-radius:14px!important;
+    gap:8px!important;
+    font-size:13px!important;
+    font-weight:900!important;
+    letter-spacing:-.01em!important;
+  }
+  html body .af-pCard .af-pActions .af-mini svg,
+  html body .af-pCard .af-mini svg{
+    width:20px!important;
+    height:20px!important;
+    min-width:20px!important;
+  }
+}
+
+/* Tablet: clean two-column cards with identical CTA baseline */
+@media (min-width:641px) and (max-width:980px){
+  html body .products:has(.af-pCard),
+  html body #collectionGrid,
+  html body #readyToday,
+  html body .collection-grid,
+  html body .product-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:14px!important;
+  }
+  html body .af-pCard .af-pBody{
+    padding:14px 15px 16px!important;
+  }
+  html body .af-pCard .af-pTitle{
+    min-height:42px!important;
+    max-height:42px!important;
+    margin:0 0 9px!important;
+    padding:0 0 9px!important;
+    font-size:16px!important;
+    line-height:1.22!important;
+    letter-spacing:-.025em!important;
+  }
+  html body .af-pCard .af-pHint{
+    min-height:38px!important;
+    max-height:38px!important;
+    margin:0!important;
+    font-size:13.5px!important;
+    line-height:1.38!important;
+  }
+  html body .af-pCard .af-pActions{
+    gap:8px!important;
+    margin-top:12px!important;
+  }
+  html body .af-pCard .af-pActions .af-mini,
+  html body .af-pCard .af-mini.af-phone-btn,
+  html body .af-pCard .af-mini.af-message-btn{
+    height:46px!important;
+    min-height:46px!important;
+    max-height:46px!important;
+    padding:0 10px!important;
+    border-radius:14px!important;
+    gap:8px!important;
+    font-size:12.75px!important;
+    font-weight:900!important;
+  }
+  html body .af-pCard .af-pActions .af-mini svg,
+  html body .af-pCard .af-mini svg{
+    width:19px!important;
+    height:19px!important;
+    min-width:19px!important;
+  }
+}
+
+/* Mobile: no clipping, one polished card per row, perfectly aligned CTAs */
+@media (max-width:640px){
+  html body .products:has(.af-pCard),
+  html body #collectionGrid,
+  html body #readyToday,
+  html body .collection-grid,
+  html body .product-grid{
+    grid-template-columns:1fr!important;
+    gap:15px!important;
+  }
+  html body article.af-pCard,
+  html body .af-pCard.card.p-card,
+  html body .af-pCard{
+    border-radius:18px!important;
+  }
+  html body .af-pCard .af-pBody{
+    padding:14px 14px 16px!important;
+  }
+  html body .af-pCard .af-pTitle{
+    min-height:42px!important;
+    max-height:42px!important;
+    margin:0 0 9px!important;
+    padding:0 0 9px!important;
+    font-size:17px!important;
+    line-height:1.22!important;
+    letter-spacing:-.025em!important;
+  }
+  html body .af-pCard .af-pHint{
+    min-height:38px!important;
+    max-height:38px!important;
+    margin:0!important;
+    font-size:14px!important;
+    line-height:1.36!important;
+  }
+  html body .af-pCard .af-pActions{
+    gap:8px!important;
+    margin-top:12px!important;
+  }
+  html body .af-pCard .af-pActions .af-mini,
+  html body .af-pCard .af-mini.af-phone-btn,
+  html body .af-pCard .af-mini.af-message-btn{
+    height:48px!important;
+    min-height:48px!important;
+    max-height:48px!important;
+    padding:0 12px!important;
+    border-radius:14px!important;
+    gap:8px!important;
+    font-size:13.5px!important;
+    font-weight:900!important;
+  }
+  html body .af-pCard .af-pActions .af-mini svg,
+  html body .af-pCard .af-mini svg{
+    width:20px!important;
+    height:20px!important;
+    min-width:20px!important;
+  }
+}
+
+/* Tiny phones: keep everything inside the card, never cropped */
+@media (max-width:380px){
+  html body .af-pCard .af-pBody{padding:13px 12px 15px!important;}
+  html body .af-pCard .af-pTitle{font-size:16px!important;min-height:40px!important;max-height:40px!important;}
+  html body .af-pCard .af-pHint{font-size:13px!important;min-height:36px!important;max-height:36px!important;}
+  html body .af-pCard .af-pActions .af-mini,
+  html body .af-pCard .af-mini.af-phone-btn,
+  html body .af-pCard .af-mini.af-message-btn{
+    height:46px!important;
+    min-height:46px!important;
+    max-height:46px!important;
+    padding:0 10px!important;
+    gap:7px!important;
+    font-size:12.25px!important;
+  }
+  html body .af-pCard .af-pActions .af-mini svg,
+  html body .af-pCard .af-mini svg{width:18px!important;height:18px!important;min-width:18px!important;}
+}
+</style>
+
 </body>
 </html>
