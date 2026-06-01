@@ -12765,5 +12765,457 @@ html body .af-pCard .af-mini span{
 })();
 </script>
 
+
+<!-- SNRG MOBILE HEADER ROW SWAP LOCK — 2026-06-01 -->
+<style id="snrg-mobile-header-row-swap-20260601">
+@media (max-width:640px){
+  html body header{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:0!important;
+    padding:0!important;
+    margin:0!important;
+  }
+
+  /* TOP ROW: search + cart + logo + EN/ES + hamburger stays perfectly aligned at the top */
+  html body header .header-container{
+    order:0!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body header .header-row{
+    order:0!important;
+    display:grid!important;
+    grid-template-columns:72px minmax(0,1fr) 72px!important;
+    align-items:center!important;
+    height:58px!important;
+    min-height:58px!important;
+    max-height:58px!important;
+    margin:0!important;
+    padding:0 8px!important;
+    gap:4px!important;
+  }
+
+  /* SECOND ROW: Apply + Visit buttons tight directly under the icon/logo row */
+  html body header .header-utility{
+    order:1!important;
+    margin:0!important;
+    padding:0!important;
+    min-height:0!important;
+    height:auto!important;
+    line-height:1!important;
+    border:0!important;
+    background:#F6F3EE!important;
+  }
+  html body header .header-utility-inner{
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0 8px 5px!important;
+    min-height:0!important;
+    height:auto!important;
+    display:block!important;
+    line-height:1!important;
+  }
+  html body header .utility-left,
+  html body header .utility-address,
+  html body header .utility-phone,
+  html body header a.utility-phone{
+    display:none!important;
+    width:0!important;
+    height:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  html body header .utility-right{
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:7px!important;
+    align-items:center!important;
+  }
+  html body header #openFinance.utility-finance-btn,
+  html body header button#openFinance{
+    order:1!important;
+  }
+  html body header .utility-showroom-link{
+    order:2!important;
+  }
+  html body header .utility-showroom-link,
+  html body header #openFinance.utility-finance-btn,
+  html body header button#openFinance{
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:38px!important;
+    min-height:38px!important;
+    max-height:38px!important;
+    margin:0!important;
+    padding:0 8px!important;
+    border-radius:999px!important;
+    box-sizing:border-box!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    font-size:10.8px!important;
+    line-height:1!important;
+    font-weight:950!important;
+    letter-spacing:-.025em!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+    text-align:center!important;
+  }
+}
+@media (max-width:380px){
+  html body header .header-row{
+    grid-template-columns:68px minmax(0,1fr) 68px!important;
+    height:56px!important;
+    min-height:56px!important;
+    max-height:56px!important;
+    padding:0 6px!important;
+  }
+  html body header .header-utility-inner{padding:0 6px 5px!important;}
+  html body header .utility-right{gap:5px!important;}
+}
+</style>
+
+
+
+<style id="snrg-mobile-search-menu-apple-polish-final">
+/* =========================================================
+   MOBILE ONLY — WORLD-CLASS SEARCH + MENU POPUP POLISH
+   Desktop / laptop untouched.
+   ========================================================= */
+@media (max-width:640px){
+  html body .modal#searchModal,
+  html body .drawer#menuDrawer{
+    -webkit-font-smoothing:antialiased!important;
+    text-rendering:optimizeLegibility!important;
+  }
+
+  html body .modal#searchModal{
+    position:fixed!important;
+    inset:0!important;
+    z-index:9999!important;
+    background:rgba(246,243,238,.72)!important;
+    backdrop-filter:saturate(180%) blur(22px)!important;
+    -webkit-backdrop-filter:saturate(180%) blur(22px)!important;
+    padding:10px!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    overflow:hidden!important;
+  }
+  html body .modal#searchModal[aria-hidden="false"]{
+    display:flex!important;
+  }
+  html body .modal#searchModal .panel{
+    width:100%!important;
+    max-width:520px!important;
+    max-height:calc(100dvh - 20px)!important;
+    margin:0 auto!important;
+    border-radius:28px!important;
+    overflow:hidden!important;
+    border:1px solid rgba(0,0,0,.08)!important;
+    background:rgba(255,255,255,.94)!important;
+    backdrop-filter:saturate(180%) blur(30px)!important;
+    -webkit-backdrop-filter:saturate(180%) blur(30px)!important;
+    box-shadow:0 24px 70px rgba(0,0,0,.18),0 4px 18px rgba(0,0,0,.08)!important;
+    transform:translate3d(0,0,0)!important;
+  }
+  html body .modal#searchModal .head,
+  html body .drawer#menuDrawer .head{
+    height:58px!important;
+    min-height:58px!important;
+    padding:10px 14px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    border-bottom:1px solid rgba(0,0,0,.07)!important;
+    background:rgba(255,255,255,.82)!important;
+    backdrop-filter:saturate(180%) blur(18px)!important;
+    -webkit-backdrop-filter:saturate(180%) blur(18px)!important;
+  }
+  html body .modal#searchModal .head h3,
+  html body .drawer#menuDrawer .head h3{
+    margin:0!important;
+    font-size:19px!important;
+    line-height:1.05!important;
+    font-weight:850!important;
+    letter-spacing:-.045em!important;
+    color:#111!important;
+  }
+  html body .modal#searchModal .head .icon-btn,
+  html body .drawer#menuDrawer .head .icon-btn{
+    width:auto!important;
+    min-width:58px!important;
+    height:36px!important;
+    min-height:36px!important;
+    padding:0 14px!important;
+    border-radius:999px!important;
+    background:rgba(0,0,0,.055)!important;
+    border:1px solid rgba(0,0,0,.055)!important;
+    box-shadow:none!important;
+    color:#111!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  html body .modal#searchModal .head .icon-btn svg,
+  html body .drawer#menuDrawer .head .icon-btn svg{
+    display:none!important;
+  }
+  html body .modal#searchModal .head .icon-btn::before,
+  html body .drawer#menuDrawer .head .icon-btn::before{
+    content:"Done"!important;
+    font-size:13px!important;
+    line-height:1!important;
+    font-weight:800!important;
+    letter-spacing:-.025em!important;
+  }
+  html body .modal#searchModal .body,
+  html body .drawer#menuDrawer .body{
+    padding:12px!important;
+    overflow:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    max-height:calc(100dvh - 78px)!important;
+    background:transparent!important;
+  }
+
+  /* Remove glitchy popup icons completely on mobile. */
+  html body .modal#searchModal .searchbar svg,
+  html body .drawer#menuDrawer .searchbar svg,
+  html body .modal#searchModal .search-room-icon,
+  html body .modal#searchModal .search-room-link svg,
+  html body .drawer#menuDrawer .body svg{
+    display:none!important;
+    width:0!important;
+    height:0!important;
+    margin:0!important;
+    padding:0!important;
+    opacity:0!important;
+    visibility:hidden!important;
+  }
+
+  html body .modal#searchModal .searchbar,
+  html body .drawer#menuDrawer .searchbar{
+    height:48px!important;
+    min-height:48px!important;
+    margin:0 0 12px!important;
+    padding:0!important;
+    display:flex!important;
+    align-items:center!important;
+    border-radius:16px!important;
+    border:1px solid rgba(0,0,0,.075)!important;
+    background:rgba(0,0,0,.045)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55)!important;
+    overflow:hidden!important;
+  }
+  html body .modal#searchModal .searchbar input,
+  html body .drawer#menuDrawer .searchbar input{
+    width:100%!important;
+    height:48px!important;
+    margin:0!important;
+    padding:0 15px!important;
+    border:0!important;
+    outline:0!important;
+    background:transparent!important;
+    font-size:16px!important;
+    line-height:48px!important;
+    font-weight:600!important;
+    letter-spacing:-.03em!important;
+    color:#111!important;
+    box-shadow:none!important;
+  }
+  html body .modal#searchModal .searchbar input::placeholder,
+  html body .drawer#menuDrawer .searchbar input::placeholder{
+    color:rgba(0,0,0,.42)!important;
+    opacity:1!important;
+    font-weight:600!important;
+  }
+
+  html body .modal#searchModal .search-room-links{
+    margin:0!important;
+    padding:0!important;
+  }
+  html body .modal#searchModal .search-room-title{
+    margin:6px 2px 9px!important;
+    font-size:12px!important;
+    line-height:1!important;
+    font-weight:900!important;
+    letter-spacing:.08em!important;
+    text-transform:uppercase!important;
+    color:rgba(0,0,0,.48)!important;
+  }
+  html body .modal#searchModal .search-room-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body .modal#searchModal .search-room-link{
+    min-height:50px!important;
+    height:50px!important;
+    padding:0 12px!important;
+    border-radius:17px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    gap:0!important;
+    background:#fff!important;
+    border:1px solid rgba(0,0,0,.075)!important;
+    box-shadow:0 1px 2px rgba(0,0,0,.03)!important;
+    color:#111!important;
+    transform:translate3d(0,0,0)!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+  html body .modal#searchModal .search-room-link span{
+    display:block!important;
+    max-width:100%!important;
+    overflow:visible!important;
+    white-space:normal!important;
+    text-overflow:clip!important;
+    font-size:14px!important;
+    line-height:1.12!important;
+    font-weight:850!important;
+    letter-spacing:-.035em!important;
+  }
+  html body .modal#searchModal .search-room-link-special{
+    grid-column:1 / -1!important;
+    background:#111!important;
+    color:#fff!important;
+    border-color:#111!important;
+  }
+  html body .modal#searchModal .ms-star{
+    display:none!important;
+  }
+
+  html body .modal#searchModal .search-suggest{
+    margin-top:12px!important;
+    padding:0!important;
+  }
+  html body .modal#searchModal .suggest-row{
+    display:flex!important;
+    align-items:center!important;
+    gap:6px!important;
+    flex-wrap:wrap!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body .modal#searchModal .suggest-row .subtle{
+    flex-basis:100%!important;
+    margin:0 0 2px 2px!important;
+    font-size:12px!important;
+    line-height:1!important;
+    font-weight:850!important;
+    letter-spacing:.06em!important;
+    text-transform:uppercase!important;
+    color:rgba(0,0,0,.45)!important;
+  }
+  html body .modal#searchModal .chip{
+    height:36px!important;
+    min-height:36px!important;
+    padding:0 12px!important;
+    border-radius:999px!important;
+    font-size:13px!important;
+    line-height:1!important;
+    font-weight:800!important;
+    letter-spacing:-.025em!important;
+    background:rgba(0,0,0,.055)!important;
+    border:1px solid rgba(0,0,0,.055)!important;
+    box-shadow:none!important;
+  }
+  html body .modal#searchModal #searchResults.products{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    margin-top:12px!important;
+  }
+
+  html body .drawer#menuDrawer{
+    width:min(92vw,390px)!important;
+    max-width:390px!important;
+    border-radius:26px 0 0 26px!important;
+    background:rgba(255,255,255,.96)!important;
+    backdrop-filter:saturate(180%) blur(30px)!important;
+    -webkit-backdrop-filter:saturate(180%) blur(30px)!important;
+    box-shadow:-24px 0 70px rgba(0,0,0,.18),-4px 0 18px rgba(0,0,0,.08)!important;
+    border-left:1px solid rgba(0,0,0,.08)!important;
+    overflow:hidden!important;
+  }
+  html body .drawer#menuDrawer .card.pad{
+    padding:12px!important;
+    margin-bottom:10px!important;
+    border-radius:20px!important;
+    background:rgba(255,255,255,.82)!important;
+    border:1px solid rgba(0,0,0,.07)!important;
+    box-shadow:none!important;
+  }
+  html body .drawer#menuDrawer .card.pad strong,
+  html body .drawer#menuDrawer .card.pad strong[data-i18n]{
+    font-size:13px!important;
+    line-height:1!important;
+    font-weight:900!important;
+    letter-spacing:.06em!important;
+    text-transform:uppercase!important;
+    color:rgba(0,0,0,.48)!important;
+  }
+  html body .drawer#menuDrawer .card.pad > div[style*="grid"]{
+    gap:7px!important;
+    margin-top:10px!important;
+  }
+  html body .drawer#menuDrawer .btn.ghost.full,
+  html body .drawer#menuDrawer .btn.primary.full{
+    min-height:46px!important;
+    height:46px!important;
+    padding:0 14px!important;
+    border-radius:16px!important;
+    font-size:15px!important;
+    line-height:1!important;
+    font-weight:850!important;
+    letter-spacing:-.035em!important;
+    justify-content:center!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+    white-space:nowrap!important;
+  }
+  html body .drawer#menuDrawer .btn.ghost.full{
+    background:#fff!important;
+    border:1px solid rgba(0,0,0,.075)!important;
+    color:#111!important;
+  }
+  html body .drawer#menuDrawer .btn.primary.full{
+    background:#111!important;
+    color:#fff!important;
+    border:1px solid #111!important;
+  }
+  html body .drawer#menuDrawer .subtle{
+    font-size:14px!important;
+    line-height:1.35!important;
+    font-weight:600!important;
+    color:rgba(0,0,0,.58)!important;
+    letter-spacing:-.025em!important;
+  }
+}
+
+@media (max-width:380px){
+  html body .modal#searchModal{padding:8px!important;}
+  html body .modal#searchModal .panel{border-radius:24px!important;}
+  html body .modal#searchModal .search-room-grid{gap:7px!important;}
+  html body .modal#searchModal .search-room-link{height:48px!important;min-height:48px!important;padding:0 9px!important;}
+  html body .modal#searchModal .search-room-link span{font-size:13.5px!important;}
+  html body .drawer#menuDrawer .btn.ghost.full,
+  html body .drawer#menuDrawer .btn.primary.full{font-size:14.5px!important;}
+}
+</style>
+
 </body>
 </html>
