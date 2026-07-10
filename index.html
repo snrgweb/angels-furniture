@@ -13247,6 +13247,53 @@ html body .af-pCard .af-mini span{
     justify-self:end!important;
   }
 }
+
+/* ══════════════════════════════════════════════════
+   MOBILE-ONLY HEADER TIGHTEN — final override
+   Tightens the padding around the "Apply for Financing"
+   and "Visit Showroom" buttons in the mobile utility
+   strip only (max-width:640px). Desktop/tablet untouched.
+   ══════════════════════════════════════════════════ */
+@media (max-width:640px){
+  html body header .header-utility-inner{
+    padding:4px 12px!important;
+  }
+  html body header .utility-showroom-link,
+  html body header #openFinance.utility-finance-btn,
+  html body header button#openFinance{
+    margin:0!important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   REAL ROOT-CAUSE FIX — final override
+   Found via actual computed styles in a headless browser:
+   a rule ".header-utility .utility-left, .header-utility
+   .utility-right { display:contents!important }" was
+   erasing .utility-right as a layout box entirely, so its
+   grid-template-columns never applied and the two CTA
+   buttons (each width:100%) stretched to the FULL row
+   width and stacked, instead of sitting side by side.
+   This selector has higher specificity (2 classes) than
+   every earlier "display:grid" fix, so it always won
+   regardless of !important or source order.
+   This override uses a strictly higher-specificity
+   selector (adds the "header" element) to guarantee it
+   wins, and restores the real 2-up button layout.
+   Desktop/tablet untouched (mobile-only breakpoint).
+   ══════════════════════════════════════════════════ */
+@media (max-width:640px){
+  header .header-utility .utility-right{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:7px!important;
+    width:100%!important;
+    align-items:center!important;
+  }
+  header .header-utility .utility-right .utility-phone{
+    display:none!important;
+  }
+}
 </style>
 
 </body>
