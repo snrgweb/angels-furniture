@@ -13215,6 +13215,38 @@ html body .af-pCard .af-mini span{
   html body .drawer#menuDrawer .btn.ghost.full,
   html body .drawer#menuDrawer .btn.primary.full{font-size:14.5px!important;}
 }
+
+/* ══════════════════════════════════════════════════
+   NAV TRUE-CENTER FIX — final override
+   Previous rule centered nav.primary inside "space after
+   the logo" only, so a wide logo pushed nav right of the
+   real page center. This forces an actual 1fr / auto / 1fr
+   grid so nav sits at the true horizontal center of the
+   header regardless of logo or icon-cluster width.
+   ══════════════════════════════════════════════════ */
+@media (min-width:1100px){
+  html body header .header-row{
+    display:grid!important;
+    grid-template-columns:1fr auto 1fr!important;
+    align-items:center!important;
+  }
+  html body header .brand{
+    grid-column:1!important;
+    justify-self:start!important;
+  }
+  html body header nav.primary{
+    grid-column:2!important;
+    flex:none!important;
+    justify-self:center!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  html body header .header-actions{
+    grid-column:3!important;
+    justify-self:end!important;
+  }
+}
 </style>
 
 </body>
