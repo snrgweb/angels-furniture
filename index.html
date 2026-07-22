@@ -63,7 +63,7 @@
 <meta name="description" content="Angel's Furniture Houston — Living room, Bedroom &amp; Dining sets with Easy Financing. Visit our Houston showroom at 14300 Northwest Fwy. Call (346) 867-1155."/>
 <!-- Preload hero image (LCP) -->
 <link as="image" href="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&amp;fit=crop&amp;w=2200&amp;q=70" imagesizes="100vw" imagesrcset="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w, https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&amp;fit=crop&amp;w=2200&amp;q=70 2200w" rel="preload"/>
-<link rel="preload" href="https://images.angelsfurniture.org/assets/images/specials-1-7_22_26.webp" as="image" type="image/webp" fetchpriority="high"/>
+<link rel="preload" href="https://images.angelsfurniture.org/assets/images/specials-1-7.22.26.webp" as="image" type="image/webp" fetchpriority="high"/>
 <meta content="https://images.angelsfurniture.org/assets/images/angels-logo.png" name="twitter:image"/>
 
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -1511,10 +1511,10 @@ window.scrollTo(0, 0);
   <div class="sale-promo-inner card soft-shadow">
     <div class="specials-carousel" id="specialsCarousel">
       <div class="specials-track" id="specialsTrack" tabindex="0" role="region" aria-label="Monthly specials, swipe or use arrows to browse" aria-roledescription="carousel">
-        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><img alt="Angel's Furniture Monthly Special — Buy the Living Room, only $1,999, free TV included" decoding="async" fetchpriority="high" loading="eager" src="https://images.angelsfurniture.org/assets/images/specials-1-7_22_26.webp"/></div>
-        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><img alt="Angel's Furniture Monthly Special — Your New Living Room, only $799" decoding="async" loading="lazy" src="https://images.angelsfurniture.org/assets/images/specials-2-7_22_26.webp"/></div>
-        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><img alt="Angel's Furniture Monthly Special — Comfort for the Whole Family reclining sofas" decoding="async" loading="lazy" src="https://images.angelsfurniture.org/assets/images/specials-3-7_22_26.webp"/></div>
-        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><img alt="Angel's Furniture Monthly Special — Queen Bedroom Set plus free mattress, only $1,599" decoding="async" loading="lazy" src="https://images.angelsfurniture.org/assets/images/specials-4-7_22_26.webp"/></div>
+        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><img alt="Angel's Furniture Monthly Special — Buy the Living Room, only $1,999, free TV included" decoding="async" fetchpriority="high" loading="eager" src="https://images.angelsfurniture.org/assets/images/specials-1-7.22.26.webp"/></div>
+        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><img alt="Angel's Furniture Monthly Special — Your New Living Room, only $799" decoding="async" loading="lazy" src="https://images.angelsfurniture.org/assets/images/specials-2-7.22.26.webp"/></div>
+        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><img alt="Angel's Furniture Monthly Special — Comfort for the Whole Family reclining sofas" decoding="async" loading="lazy" src="https://images.angelsfurniture.org/assets/images/specials-3-7.22.26.webp"/></div>
+        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><img alt="Angel's Furniture Monthly Special — Queen Bedroom Set plus free mattress, only $1,599" decoding="async" loading="lazy" src="https://images.angelsfurniture.org/assets/images/specials-4-7.22.26.webp"/></div>
       </div>
       <button aria-label="Previous special" class="specials-arrow specials-arrow-prev" id="specialsPrev" type="button">
         <svg fill="none" height="20" viewBox="0 0 24 24" width="20"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg>
@@ -9548,7 +9548,22 @@ window.addEventListener('hashchange', function(){ window.scrollTo(0,0); });
       if(el) el.classList.add('active');
     }catch(e){}
   };
-  window.addEventListener('error', () => showHome(), {capture:true});
+  // SNRG FIX: resource-loading failures (a broken/slow image, a
+  // script/link that 404s, etc) ALSO fire a capture-phase 'error'
+  // event on window, but with event.target set to the failed
+  // element -- NOT window itself. Genuine unrecoverable script
+  // errors report event.target === window. This handler was
+  // treating every failed image load anywhere on the page as a
+  // fatal app crash and force-navigating the visitor back to
+  // home, which is exactly why navigating to Monthly Specials
+  // (or any page with an image that's slow/missing) could get
+  // silently reverted, sometimes requiring several clicks before
+  // one attempt happened to avoid the race. Only real script
+  // errors should trigger this safety net now.
+  window.addEventListener('error', (e) => {
+    if(e.target !== window) return; // ignore resource load failures
+    showHome();
+  }, {capture:true});
   window.addEventListener('unhandledrejection', () => showHome());
 })();
 </script>
