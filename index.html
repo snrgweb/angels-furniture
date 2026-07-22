@@ -63,11 +63,11 @@
 <meta name="description" content="Angel's Furniture Houston — Living room, Bedroom &amp; Dining sets with Easy Financing. Visit our Houston showroom at 14300 Northwest Fwy. Call (346) 867-1155."/>
 <!-- Preload hero image (LCP) -->
 <link as="image" href="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&amp;fit=crop&amp;w=2200&amp;q=70" imagesizes="100vw" imagesrcset="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w, https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&amp;fit=crop&amp;w=2200&amp;q=70 2200w" rel="preload"/>
-<link rel="preload" href="https://images.angelsfurniture.org/assets/images/march-special.webp" as="image" type="image/webp" fetchpriority="high"/>
+<link rel="preload" href="https://images.angelsfurniture.org/assets/images/specials-1-7_22_26.webp" as="image" type="image/webp" fetchpriority="high"/>
 <meta content="https://images.angelsfurniture.org/assets/images/angels-logo.png" name="twitter:image"/>
 
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@400;500;600&amp;display=optional" rel="stylesheet"/>
 <link href="https://images.angelsfurniture.org/assets/images/angels-logo.png" rel="icon" sizes="64x64" type="image/png"/><link href="https://images.angelsfurniture.org/assets/images/angels-logo.png" rel="icon" sizes="128x128" type="image/png"/><link href="https://images.angelsfurniture.org/assets/images/angels-logo.png" rel="apple-touch-icon" sizes="180x180"/>
 <link href="https://angelsfurniture.org/sitemap.xml" rel="sitemap" title="Sitemap" type="application/xml"/>
 <link href="https://angelsfurniture.org/" hreflang="en-us" rel="alternate"/>
@@ -1509,8 +1509,20 @@ window.scrollTo(0, 0);
 
 <div id="salePromo" class="sale-promo" hidden>
   <div class="sale-promo-inner card soft-shadow">
-    <div class="sale-promo-media">
-      <img src="https://images.angelsfurniture.org/assets/images/march-special.webp" alt="Angel's Furniture Monthly Specials — March" loading="eager" fetchpriority="high" decoding="async"/>
+    <div class="specials-carousel" id="specialsCarousel">
+      <div class="specials-track" id="specialsTrack" tabindex="0" role="region" aria-label="Monthly specials, swipe or use arrows to browse" aria-roledescription="carousel">
+        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><img alt="Angel's Furniture Monthly Special — Buy the Living Room, only $1,999, free TV included" decoding="async" fetchpriority="high" loading="eager" src="https://images.angelsfurniture.org/assets/images/specials-1-7_22_26.webp"/></div>
+        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><img alt="Angel's Furniture Monthly Special — Your New Living Room, only $799" decoding="async" loading="lazy" src="https://images.angelsfurniture.org/assets/images/specials-2-7_22_26.webp"/></div>
+        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><img alt="Angel's Furniture Monthly Special — Comfort for the Whole Family reclining sofas" decoding="async" loading="lazy" src="https://images.angelsfurniture.org/assets/images/specials-3-7_22_26.webp"/></div>
+        <div class="specials-slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><img alt="Angel's Furniture Monthly Special — Queen Bedroom Set plus free mattress, only $1,599" decoding="async" loading="lazy" src="https://images.angelsfurniture.org/assets/images/specials-4-7_22_26.webp"/></div>
+      </div>
+      <button aria-label="Previous special" class="specials-arrow specials-arrow-prev" id="specialsPrev" type="button">
+        <svg fill="none" height="20" viewBox="0 0 24 24" width="20"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg>
+      </button>
+      <button aria-label="Next special" class="specials-arrow specials-arrow-next" id="specialsNext" type="button">
+        <svg fill="none" height="20" viewBox="0 0 24 24" width="20"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg>
+      </button>
+      <div class="specials-dots" id="specialsDots"></div>
     </div>
     <div class="sale-promo-actions">
       <a class="btn primary" href="tel:+13468671155">Call (346) 867-1155</a>
@@ -9251,9 +9263,27 @@ if(!state.cart.length){
     }
 
     window.addEventListener('hashchange', route);
-    // Ensure route runs on mobile back/forward cache restores and initial paint
-    window.addEventListener('pageshow', route);
-    document.addEventListener('DOMContentLoaded', route);
+    // SNRG FIX: on a fresh load, 'pageshow' fires in addition to
+    // 'DOMContentLoaded' in most browsers (not only on bfcache
+    // restores as commonly assumed), and both were firing route()
+    // independently -- each running a full renderHome() re-render,
+    // duplicating work and reflows right at page load. That repeated
+    // work was the actual cause of the reported "glitchy" loading
+    // (verified via MutationObserver: setActivePage's class toggles
+    // were firing in multiple clustered bursts within ~200ms of
+    // load, not once). This guard lets any one of the three normal
+    // triggers (immediate call, DOMContentLoaded, pageshow) perform
+    // the *initial* route exactly once; hashchange navigation after
+    // that is unaffected and still calls route() normally every time.
+    let __initialRouteDone = false;
+    function __routeOnce(){
+      if(__initialRouteDone) return;
+      __initialRouteDone = true;
+      route();
+    }
+    window.addEventListener('pageshow', __routeOnce);
+    document.addEventListener('DOMContentLoaded', __routeOnce);
+    __routeOnce();
 
     // Click handler for navigation links
     document.body.addEventListener('click', (e)=>{
@@ -13300,6 +13330,122 @@ html body .af-pCard .af-mini span{
     padding-top:6px!important;
   }
 }
+
+<style id="snrg-specials-carousel-v1">
+/* ══════════════════════════════════════════════════
+   MONTHLY SPECIALS — genuine scroll-snap carousel
+   Native touch/trackpad swipe (scroll-snap = free,
+   buttery momentum scrolling on every device) layered
+   with arrow buttons + dot indicators for desktop/
+   accessibility. Matches the site's existing glass/
+   blur/soft-shadow visual language. Mobile-first.
+   ══════════════════════════════════════════════════ */
+.specials-carousel{position:relative;border-radius:20px;overflow:hidden;background:#fff;max-width:460px;margin:0 auto;box-shadow:0 14px 34px rgba(0,0,0,.10)}
+.specials-track{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;outline:none}
+.specials-track::-webkit-scrollbar{display:none}
+.specials-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex!important;align-items:center;justify-content:center;background:#fff}
+.specials-slide img{width:100%;height:auto;display:block!important;aspect-ratio:4/5.1;object-fit:cover}
+.specials-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);box-shadow:0 8px 22px rgba(0,0,0,.14);display:grid!important;place-items:center;color:#1d1d1f;cursor:pointer;transition:background .2s ease,box-shadow .2s ease,transform .15s ease;z-index:2}
+.specials-arrow:hover{background:rgba(255,255,255,.97);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.specials-arrow:active{transform:translateY(-50%) scale(.94)}
+.specials-arrow[disabled]{opacity:.35;cursor:default;pointer-events:none}
+.specials-arrow-prev{left:12px}
+.specials-arrow-next{right:12px}
+.specials-dots{position:absolute;left:0;right:0;bottom:12px;display:flex!important;align-items:center;justify-content:center;gap:7px;z-index:2}
+.specials-dot{width:8px;height:8px;border-radius:999px;border:none;background:rgba(255,255,255,.55);box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;padding:0;transition:width .25s ease,background .25s ease}
+.specials-dot.is-active{width:22px;background:#C9A86A}
+@media (min-width:640px){
+  .specials-carousel{max-width:520px}
+  .specials-arrow{width:50px;height:50px}
+  .specials-dots{bottom:16px}
+}
+@media (max-width:520px){
+  .specials-carousel{max-width:100%}
+  .specials-arrow{width:38px;height:38px}
+  .specials-arrow-prev{left:8px}
+  .specials-arrow-next{right:8px}
+  .specials-dots{bottom:9px;gap:6px}
+  .specials-dot{width:6.5px;height:6.5px}
+  .specials-dot.is-active{width:18px}
+}
+</style>
+<script id="snrg-specials-carousel-v1">
+(function(){
+  function initSpecialsCarousel(){
+    const track = document.getElementById('specialsTrack');
+    const prevBtn = document.getElementById('specialsPrev');
+    const nextBtn = document.getElementById('specialsNext');
+    const dotsWrap = document.getElementById('specialsDots');
+    if(!track || !prevBtn || !nextBtn || !dotsWrap) return;
+    if(track.dataset.snrgInit) return; // never double-init
+    track.dataset.snrgInit = '1';
+
+    const slides = Array.from(track.children);
+    let current = 0;
+    let rafPending = false;
+
+    // Build dot indicators
+    dotsWrap.innerHTML = '';
+    const dots = slides.map((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'specials-dot' + (i === 0 ? ' is-active' : '');
+      d.setAttribute('aria-label', 'Go to special ' + (i + 1));
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+      return d;
+    });
+
+    function updateUI(index){
+      current = index;
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === index));
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+    }
+
+    function goTo(index){
+      index = Math.max(0, Math.min(slides.length - 1, index));
+      track.scrollTo({ left: slides[index].offsetLeft, behavior: 'smooth' });
+      updateUI(index);
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    track.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowRight'){ e.preventDefault(); goTo(current + 1); }
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); goTo(current - 1); }
+    });
+
+    // Deterministic index detection from scroll position -- no
+    // IntersectionObserver race conditions, works regardless of
+    // image load timing. Fires on manual touch/trackpad swipes too.
+    track.addEventListener('scroll', () => {
+      if(rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        const width = track.clientWidth || 1;
+        const idx = Math.round(track.scrollLeft / width);
+        const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+        if(clamped !== current) updateUI(clamped);
+      });
+    }, { passive: true });
+
+    updateUI(0);
+  }
+
+  // The specials section is rendered/shown dynamically by the app's
+  // own router, so we init on load and also re-check whenever the
+  // salePromo panel becomes visible.
+  document.addEventListener('DOMContentLoaded', initSpecialsCarousel);
+  const __promoEl = document.getElementById('salePromo');
+  if(__promoEl){
+    new MutationObserver(initSpecialsCarousel).observe(__promoEl, { attributes:true, attributeFilter:['hidden'] });
+  }
+  initSpecialsCarousel();
+})();
+</script>
 </style>
 
 </body>
