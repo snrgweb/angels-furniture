@@ -1,0 +1,2 @@
+# Sitemap discovery
+Sitemap: https://angelsfurniture.org/sitemap.xml
